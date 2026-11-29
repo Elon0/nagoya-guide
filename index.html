@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>名古屋独行路书｜工业遗产 · 精品咖啡 · 商圈动线</title>
+  <meta name="description" content="极简移动端优先的名古屋 4 天 3 晚独行交互式路书：聚焦工业遗产、精品咖啡文化、商圈地标动线、休馆日预警与一键 Google Maps 导航。">
+  <meta name="theme-color" content="#F6F3EC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Sticky Top Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand">
+        <span class="brand-kicker">NAGOYA SOLO · 4D3N</span>
+        <h1 class="brand-title">名古屋独行路书</h1>
+      </div>
+      <div class="masthead-actions">
+        <button type="button" class="icon-btn" id="coffee-drawer-top-btn" aria-label="打开顺路备选咖啡">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+            <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+            <line x1="6" y1="2" x2="6" y2="4"/>
+            <line x1="10" y1="2" x2="10" y2="4"/>
+            <line x1="14" y1="2" x2="14" y2="4"/>
+          </svg>
+          <span>备选咖啡</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="切换深色模式" title="切换浅色 / 深色模式">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Real-time Progress Strip -->
+    <div class="progress-strip" aria-live="polite">
+      <div class="progress-meta">
+        <span id="progress-label">Day 1 动线完成度</span>
+        <span class="progress-count" id="progress-count">0 / 5</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== VIEW 1: DAILY ITINERARY ==================== -->
+    <section id="itinerary-view" class="view-section is-active" aria-label="每日行程动线">
+      <div class="hero-editorial">
+        <div class="closure-strip" id="closure-banner" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div><strong>休馆日预警：</strong><span id="closure-text"></span></div>
+        </div>
+
+        <div class="day-header">
+          <div class="day-header-top">
+            <span class="day-tag" id="day-tag">DAY 01</span>
+            <span class="day-route-code" id="day-route-code">ROUTE 01</span>
+          </div>
+          <h2 class="day-title" id="day-title">Day 1｜工业原点与名站商圈</h2>
+          <p class="day-summary" id="day-summary"></p>
+          <div class="day-quick-bar">
+            <button type="button" class="backup-coffee-trigger" id="open-coffee-drawer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+              </svg>
+              <span id="coffee-trigger-label">当日顺路备选咖啡 (3)</span>
+            </button>
+            <span class="day-transit-hint" id="day-transit-hint"></span>
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="filter-bar" id="filter-bar" role="tablist" aria-label="按兴趣分类筛选"></div>
+      </div>
+
+      <!-- Timeline Cards Container -->
+      <div class="timeline" id="timeline-list"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: PRE-TRIP CHECKLIST ==================== -->
+    <section id="prep-view" class="view-section" aria-label="行前清单与交通速查">
+      <div class="section-card">
+        <h2>行前极简清单</h2>
+        <p class="section-desc">单手勾选，进度自动保存在本地浏览器。出发前过一遍，路上零踩坑。</p>
+        <ul class="prep-list" id="prep-list"></ul>
+      </div>
+
+      <div class="section-card">
+        <h2>休馆日与交通速查</h2>
+        <p class="section-desc">名古屋核心工业场馆与名店休馆日错开分布，出发前务必核对星期几。</p>
+        <div class="stop-facts" style="border-top:none; padding-top:0; margin-top:0;">
+          <div class="fact-row">
+            <span class="fact-label">周一休</span>
+            <span class="fact-value">丰田产业技术纪念馆、诺里塔克工艺中心、名古屋市科学馆</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">周二休</span>
+            <span class="fact-value">磁浮铁道馆（SCMAGLEV）、蓬莱轩神宫店（另含第 2/4 周三休）</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">机场线</span>
+            <span class="fact-value">名铁「μ-SKY」28 分钟直达中部机场（全车指定席，IC 卡 + 450 円指定席券）</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">市内券</span>
+            <span class="fact-value">周末/节假日/每月8日可买「ドニチエコきっぷ（620 円地铁巴士一日券）」，平时直接刷 Suica/IC 卡更省心</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXTRACTION TOOLBOX ==================== -->
+    <section id="toolbox-view" class="view-section" aria-label="攻略提纯工具箱与 JSON 管理">
+      <!-- 1. Gemini Prompt Template -->
+      <div class="section-card">
+        <h2>攻略提纯 Gemini Prompt</h2>
+        <p class="section-desc">把 YouTube / B站视频字幕、长篇游记或 Wanderlog 笔记喂给 Gemini，一键洗出无废话的名古屋动线 JSON。</p>
+        <textarea id="prompt-textarea" class="prompt-box" readonly aria-label="Gemini 攻略提纯 Prompt 模板"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-accent" id="copy-prompt-btn">一键复制 Prompt</button>
+        </div>
+      </div>
+
+      <!-- 2. Quick Add Custom Stop -->
+      <div class="section-card">
+        <h2>快速新增一个点位</h2>
+        <p class="section-desc">刷到新咖啡馆或买手店？填好后直接插入对应日期的时间轴，自动存本地。</p>
+        <form id="quick-add-form" class="form-grid">
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="add-day">归属日期</label>
+              <select id="add-day" required>
+                <option value="day1">Day 1｜工业原点与名站</option>
+                <option value="day2">Day 2｜荣商圈与咖啡漫步</option>
+                <option value="day3">Day 3｜磁浮铁道与热田</option>
+                <option value="day4">Day 4｜晨间咖啡与返程</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="add-category">分类</label>
+              <select id="add-category" required>
+                <option value="coffee">精品咖啡</option>
+                <option value="industrial">工业遗产</option>
+                <option value="landmark">商圈地标</option>
+                <option value="food">美食</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="add-time">建议时间</label>
+              <input type="text" id="add-time" placeholder="例如 15:30" required>
+            </div>
+            <div class="field">
+              <label for="add-name">点位名称</label>
+              <input type="text" id="add-name" placeholder="例如 Q.O.L. COFFEE" required>
+            </div>
+          </div>
+          <div class="form-grid form-grid-2">
+            <div class="field">
+              <label for="add-hours">营业时间</label>
+              <input type="text" id="add-hours" placeholder="例如 09:00–18:00">
+            </div>
+            <div class="field">
+              <label for="add-closed">休馆/定休日</label>
+              <input type="text" id="add-closed" placeholder="例如 周三休 / 无定休">
+            </div>
+          </div>
+          <div class="field">
+            <label for="add-transit">交通指引</label>
+            <input type="text" id="add-transit" placeholder="例如 地铁名城线「久屋大通站」步行 4 分钟">
+          </div>
+          <div class="field">
+            <label for="add-tip">独行贴士 / 必点</label>
+            <textarea id="add-tip" rows="2" placeholder="单人吧台体验、必点豆子或避坑提醒"></textarea>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">添加到路书</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 3. JSON Import / Export -->
+      <div class="section-card">
+        <h2>JSON 行程导入 / 导出</h2>
+        <p class="section-desc">支持直接粘贴 Gemini 提纯出的 JSON 节点数组（自动追加到对应 Day），或导入此前导出的完整路书备份文件。</p>
+        <textarea id="import-json-input" class="prompt-box" style="min-height:130px;" placeholder='在此粘贴 JSON 数组 [{ "dayId": "day2", "name": "...", ... }] 或完整路书 JSON'></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="import-json-btn">导入粘贴的 JSON</button>
+          <label class="btn btn-outline" for="import-file-input" style="cursor:pointer;">上传 .json 文件</label>
+          <input type="file" id="import-file-input" accept=".json,application/json" class="sr-only">
+          <button type="button" class="btn btn-outline" id="export-json-btn">导出 .json 备份</button>
+          <button type="button" class="btn btn-outline" id="copy-json-btn">复制 JSON</button>
+          <button type="button" class="btn btn-danger" id="reset-data-btn">恢复默认路书</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== BACKUP COFFEE DRAWER ==================== -->
+  <div class="drawer-backdrop" id="coffee-drawer-backdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="coffee-drawer" role="dialog" aria-modal="true" aria-labelledby="coffee-drawer-title">
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <div class="drawer-header">
+      <h3 id="coffee-drawer-title">Day 1 顺路备选咖啡</h3>
+      <button type="button" class="icon-btn" id="close-coffee-drawer" aria-label="关闭备选咖啡抽屉">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="coffee-drawer-body"></div>
+  </aside>
+
+  <!-- ==================== ONE-HANDED BOTTOM NAVIGATION ==================== -->
+  <nav class="bottom-nav" aria-label="单手底部主导航">
+    <div class="bottom-nav-inner" id="bottom-nav-inner">
+      <button type="button" class="nav-item active" data-nav="day1">
+        <span class="nav-num">D1</span>
+        <span>工业名站</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="day2">
+        <span class="nav-num">D2</span>
+        <span>荣与咖啡</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="day3">
+        <span class="nav-num">D3</span>
+        <span>磁浮热田</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="day4">
+        <span class="nav-num">D4</span>
+        <span>晨间787</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="prep">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4"/>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+        </svg>
+        <span>清单</span>
+      </button>
+      <button type="button" class="nav-item" data-nav="toolbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <span>工具箱</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
