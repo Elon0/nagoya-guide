@@ -6,7 +6,7 @@ window.NAGOYA_GUIDE_DATA = {
   meta: {
     title: "名古屋独行路书",
     subtitle: "工业遗产 · 精品咖啡 · 荣商圈 · 白川乡一日团（周五–周一 4D3N）",
-    version: "2026.4",
+    version: "2026.5",
     closureSummary: "周五 16:00+ 抵达｜周六（12/19）买 ¥620/人 ドニチエコきっぷ 玩市区｜周日白川乡一日团｜周一 Morning 早餐+返程（全程零踩休馆雷区）。"
   },
 
@@ -328,7 +328,7 @@ window.NAGOYA_GUIDE_DATA = {
           hours: "Gift Kiosk 07:00–21:00｜高岛屋 10:00–20:00",
           closed: "无定休",
           transit: "回酒店取行李，在 JR 名古屋站中央大厅 / 高岛屋 B1 一站买齐",
-          tip: "闭眼不踩雷清单：① 坂角总本铺「ゆかり」铁盒鲜虾仙贝 ② 青柳总本家外郎糕 ③ 小仓红豆吐司夹心饼干 ④ 顺手带两盒本地烘焙挂耳包。",
+          tip: "对照底部「清单 → 伴手礼 (13)」逐项勾选采购！高岛屋 B1 买老铺和果子/坂角/桂新堂/赤福饼（保质期 2–3 天务必今天买），Gift Kiosk 买小仓吐司饼/限定零食，中部机场 4F 补「虾仙贝之里」。注意核对食品肉类成分以免入境受限。",
           mapQuery: "JR Nagoya Takashimaya"
         },
         {
@@ -401,12 +401,137 @@ window.NAGOYA_GUIDE_DATA = {
     {
       id: "prep-passport",
       text: "随身带护照原件（免税购物必备）",
-      note: "名站 Bic Camera、高岛屋、荣 PARCO / 松坂屋满 5,500 日元即可当场退税。"
+      note: "名站 Bic Camera、高岛屋、荣 PARCO / 松坂屋、唐吉诃德荣本店满 5,500 日元即可当场退税。"
     },
     {
       id: "prep-bag",
       text: "轻便折叠购物袋 + 10000mAh 充电宝",
       note: "日本商场塑料袋收费；白川乡全天拍照与高强度 Google Maps 导航耗电快。"
+    }
+  ],
+
+  souvenirList: [
+    {
+      id: "souv-01",
+      badge: "TOP 1",
+      text: "虾仙贝之里（えびせんべいの里）",
+      note: "榜首必买！中部国际机场 4F 有超大直营店（种类最全、可试吃），混合大包性价比极高。"
+    },
+    {
+      id: "souv-02",
+      badge: "TOP 2",
+      text: "青柳总本家 青蛙馒头（カエルまんじゅう）",
+      note: "名站高岛屋 B1 / Gift Kiosk / 机场有售，小青蛙造型超可爱，红豆馅清甜不腻。"
+    },
+    {
+      id: "souv-03",
+      badge: "TOP 3",
+      text: "东海寿 小仓红豆吐司夹心饼干",
+      note: "名站 Gift Kiosk / 机场必见，独立包装轻便耐放，还原名古屋早餐小仓吐司风味，最适合分同事朋友。"
+    },
+    {
+      id: "souv-04",
+      text: "坂角总本铺 虾仙贝「ゆかり」黄金罐",
+      note: "名站高岛屋 B1 / 机场免税店，金色铁盒极其体面，虾味浓郁，送长辈或重要客户首选。"
+    },
+    {
+      id: "souv-05",
+      text: "小鸡蛋糕（ぴよりん / Piyorin）",
+      note: "名站中央大厅专卖店招牌小鸡布丁蛋糕（极易晃塌，建议现吃或买小鸡造型常温点心礼盒带走）。"
+    },
+    {
+      id: "souv-06",
+      text: "大须外郎糕（大須ういろ）",
+      note: "名古屋代表性传统米粉蒸糕，口感软糯清甜，高岛屋 B1 / 名站手信区有售。"
+    },
+    {
+      id: "souv-07",
+      text: "外郎糕最中饼（ういろモナカ）",
+      note: "酥脆最中饼壳搭配 Q 弹外郎糕与红豆馅，大须ういろ / 青柳总本家专柜可买。"
+    },
+    {
+      id: "souv-08",
+      text: "两口屋是清 羊羹",
+      note: "创立于 1634 年的尾张老铺，名站高岛屋 B1 专柜包装雅致，适合配抹茶或手冲。"
+    },
+    {
+      id: "souv-09",
+      text: "千成铜锣烧（両口屋是清 千なり）",
+      note: "印有丰臣秀吉千成葫芦纹的松软铜锣烧，红豆、抹茶红豆与林檎馅人气最高。"
+    },
+    {
+      id: "souv-10",
+      text: "桂新堂 虾饼（炙り焼き）",
+      note: "名站高岛屋 B1 专柜，整只车虾压烤造型极精致，礼盒颜值天花板。"
+    },
+    {
+      id: "souv-11",
+      badge: "保质期短",
+      text: "伊势赤福饼 红豆麻糬（赤福餅）",
+      note: "名站高岛屋 B1 / Gift Kiosk 有售，细腻红豆沙裹软糯麻糬。保质期仅 2–3 天，务必 Day 4 临走当天再买！"
+    },
+    {
+      id: "souv-12",
+      badge: "名古屋限定",
+      text: "Jagariko 手羽先味（じゃがりこ 手羽先味）",
+      note: "名古屋限定口味脆薯条，名站 Gift Kiosk / 机场有售。⚠️ 回国前留意包装配料表是否含鸡肉提取物/肉粉（肉类入境有限制）。"
+    },
+    {
+      id: "souv-13",
+      badge: "名古屋限定",
+      text: "砂糖奶油树 抹茶口味（シュガーバターの木）",
+      note: "名古屋地区限定宇治抹茶白巧夹心脆饼！名站高岛屋 / Gift Kiosk / 机场必扫，送人零差评。"
+    }
+  ],
+
+  carFragranceList: [
+    {
+      id: "gift-01",
+      badge: "¥598 · 经典",
+      text: "Air Spencer 罐装 A9 Squash（及同系列）",
+      note: "日本车载香薰代名词（青柠苏打），银色小铁罐卖了几十年极有日本味！同价备选：A22 After Shower（2026 榜首 4.4 分）、A42 Pink Shower、A19 Marine Squash、A43 White Musk；想更特别找 A111 金木犀（桂花味）。"
+    },
+    {
+      id: "gift-02",
+      badge: "¥798 · 出风口",
+      text: "Air Spencer MINI 空调夹（补充装 ¥548）",
+      note: "不想放杯架罐子就选出风口夹款，Squash / After Shower / Pink Shower / White Musk 均有。"
+    },
+    {
+      id: "gift-03",
+      badge: "¥352 · 送礼首选",
+      text: "John's Blend 白麝香挂片 / 玻璃凝胶罐（¥1,100）",
+      note: "干净肥皂香，挂片轻薄不占行李最适合送人（推荐搭配一罐 Air Spencer）；玻璃凝胶罐刚好塞杯架。名站 HANDS / 诺里塔克茑屋 / 荣唐吉诃德极易买到。"
+    },
+    {
+      id: "gift-04",
+      badge: "¥998 · 3 枚装",
+      text: "Carmate Blang Solid 白麝香 / 出风口夹 FR911（¥798）",
+      note: "Carmate 招牌线，固态凝胶每颗约用 30 天（3 枚补充装 ¥998）；另有空调夹款 FR911。荣唐吉诃德 24h 可找。"
+    },
+    {
+      id: "gift-05",
+      badge: "约 ¥5,500 · 进阶",
+      text: "Carmate Blang 喷雾式扩香器",
+      note: "USB 供电喷雾，香味浓淡可调，专用精油 ¥1,098–1,318（特浓白麝香 ¥1,318）。货最全在港区 Super Autobacs Nagoya Bay。"
+    },
+    {
+      id: "gift-06",
+      badge: "顺路进阶 · 免税",
+      text: "SHIRO 车用/室内香氛（约 ¥2,500–4,500）",
+      note: "日本国民极简天然香氛，推荐 Savon（皂香）/ White Tea / White Lily，高级不刺鼻。买法：Day 1 名站 Gate Tower Mall 6F 或 高岛屋 3F（支持免税）。"
+    },
+    {
+      id: "gift-07",
+      badge: "顺路进阶 · 潮礼",
+      text: "APOTHEKE FRAGRANCE（APFR）或 retaW 香氛吊片（约 ¥1,540–2,200）",
+      note: "东京独立调香 / 原宿潮流香氛吊片（retaW 推荐 ALLEN 百合 / EVELYN），挂后视镜颜值拉满且超轻。买法：Day 2 荣 LACHIC / PARCO 选物店或诺里塔克茑屋。"
+    },
+    {
+      id: "gift-08",
+      badge: "顺路进阶 · 日式木香",
+      text: "生活の木 / 中川政七 桧木精油车载扩香（约 ¥1,800–3,000）",
+      note: "天然日本吉野桧木/雪松精油配木质出风口夹，自带日式森系高级感。买法：Day 1 名站高岛屋 5–10F HANDS（内设生活の木）或 Day 2 荣 LACHIC。"
     }
   ],
 

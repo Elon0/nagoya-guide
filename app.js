@@ -24,7 +24,8 @@
     checks: loadChecks(),
     activeNav: "day1",     // 'day1'..'day4' | 'prep' | 'toolbox'
     activeDayId: "day1",
-    activeCategory: "all"
+    activeCategory: "all",
+    activePrepTab: "prep"  // 'prep' | 'souvenirs' | 'gifts'
   };
 
   // Cached DOM Elements
@@ -52,7 +53,13 @@
 
     filterBar: document.getElementById("filter-bar"),
     timelineList: document.getElementById("timeline-list"),
+    prepSubtabs: document.getElementById("prep-subtabs"),
+    prepPanelPrep: document.getElementById("prep-panel-prep"),
+    prepPanelSouvenirs: document.getElementById("prep-panel-souvenirs"),
+    prepPanelGifts: document.getElementById("prep-panel-gifts"),
     prepList: document.getElementById("prep-list"),
+    souvenirList: document.getElementById("souvenir-list"),
+    giftList: document.getElementById("gift-list"),
 
     promptTextarea: document.getElementById("prompt-textarea"),
     copyPromptBtn: document.getElementById("copy-prompt-btn"),
@@ -353,12 +360,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     Rendering: Pre-trip Checklist View
+     Rendering: Pre-trip Checklist, Souvenirs & Car Fragrance Lists
      ------------------------------------------------------------------------ */
-  function renderPrepList() {
-    const items = state.data.prepChecklist || [];
-    els.prepList.innerHTML = items.map(function (item) {
+  function renderCheckableList(targetEl, items) {
+    if (!targetEl) return;
+    targetEl.innerHTML = (items || []).map(function (item) {
       const isDone = !!state.checks[item.id];
+      const badgeHtml = item.badge
+        ? '<span class="cat-badge cat-food" style="margin-right:6px;vertical-align:1px;">' + escapeHtml(item.badge) + "</span>"
+        : "";
       return (
         '<li class="prep-item' + (isDone ? " is-done" : "") + '" data-toggle-prep="' + escapeHtml(item.id) + '">' +
           '<button type="button" class="check-btn" aria-label="勾选 ' + escapeHtml(item.text) + '" aria-pressed="' + isDone + '" style="' + (isDone ? "background:var(--moss);border-color:var(--moss);color:#fff;" : "") + '">' +
@@ -367,12 +377,34 @@
             "</svg>" +
           "</button>" +
           '<div class="prep-text">' +
-            "<strong>" + escapeHtml(item.text) + "</strong>" +
+            "<strong>" + badgeHtml + escapeHtml(item.text) + "</strong>" +
             (item.note ? '<span class="prep-note">' + escapeHtml(item.note) + "</span>" : "") +
           "</div>" +
         "</li>"
       );
     }).join("");
+  }
+
+  function switchPrepTab(tab) {
+    state.activePrepTab = tab || "prep";
+    if (els.prepPanelPrep) els.prepPanelPrep.hidden = state.activePrepTab !== "prep";
+    if (els.prepPanelSouvenirs) els.prepPanelSouvenirs.hidden = state.activePrepTab !== "souvenirs";
+    if (els.prepPanelGifts) els.prepPanelGifts.hidden = state.activePrepTab !== "gifts";
+    if (els.prepSubtabs) {
+      const btns = els.prepSubtabs.querySelectorAll("[data-prep-tab]");
+      btns.forEach(function (btn) {
+        const isActive = btn.getAttribute("data-prep-tab") === state.activePrepTab;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+    }
+  }
+
+  function renderPrepList() {
+    renderCheckableList(els.prepList, state.data.prepChecklist || []);
+    renderCheckableList(els.souvenirList, state.data.souvenirList || (window.NAGOYA_GUIDE_DATA && window.NAGOYA_GUIDE_DATA.souvenirList) || []);
+    renderCheckableList(els.giftList, state.data.carFragranceList || (window.NAGOYA_GUIDE_DATA && window.NAGOYA_GUIDE_DATA.carFragranceList) || []);
+    switchPrepTab(state.activePrepTab);
   }
 
   /* ------------------------------------------------------------------------
@@ -652,8 +684,16 @@
       }
     });
 
-    // Pre-trip Checklist Toggle
-    els.prepList.addEventListener("click", function (e) {
+    // Pre-trip / Souvenirs / Car Fragrance Sub-tabs & Checklist Toggles
+    if (els.prepSubtabs) {
+      els.prepSubtabs.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-prep-tab]");
+        if (!btn) return;
+        switchPrepTab(btn.getAttribute("data-prep-tab"));
+      });
+    }
+
+    els.prepView.addEventListener("click", function (e) {
       const item = e.target.closest("[data-toggle-prep]");
       if (!item) return;
       const id = item.getAttribute("data-toggle-prep");

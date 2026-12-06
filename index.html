@@ -90,38 +90,93 @@
       <div class="timeline" id="timeline-list"></div>
     </section>
 
-    <!-- ==================== VIEW 2: PRE-TRIP CHECKLIST ==================== -->
-    <section id="prep-view" class="view-section" aria-label="行前清单与交通速查">
-      <div class="section-card">
-        <h2>行前极简清单</h2>
-        <p class="section-desc">单手勾选，进度自动保存在本地浏览器。出发前过一遍，路上零踩坑。</p>
-        <ul class="prep-list" id="prep-list"></ul>
+    <!-- ==================== VIEW 2: PRE-TRIP CHECKLIST & SHOPPING ==================== -->
+    <section id="prep-view" class="view-section" aria-label="行前清单、伴手礼与车载香薰采购">
+      <!-- Sub-tab switcher inside Checklist view -->
+      <div class="filter-bar" id="prep-subtabs" role="tablist" aria-label="清单分类切换" style="margin-bottom: 14px;">
+        <button type="button" class="filter-chip active" data-prep-tab="prep" role="tab" aria-selected="true">行前 &amp; 交通</button>
+        <button type="button" class="filter-chip" data-prep-tab="souvenirs" role="tab" aria-selected="false">伴手礼 <span class="chip-count">13</span></button>
+        <button type="button" class="filter-chip" data-prep-tab="gifts" role="tab" aria-selected="false">车载香薰 <span class="chip-count">8</span></button>
       </div>
 
-      <div class="section-card">
-        <h2>休馆日与交通速查</h2>
-        <p class="section-desc">名古屋核心工业场馆与名店休馆日错开分布，出发前务必核对星期几。</p>
-        <div class="stop-facts" style="border-top:none; padding-top:0; margin-top:0;">
-          <div class="fact-row">
-            <span class="fact-label">周一休</span>
-            <span class="fact-value">丰田产业技术纪念馆、诺里塔克工艺中心、名古屋市科学馆</span>
+      <!-- Panel A: Pre-trip & Transit -->
+      <div id="prep-panel-prep">
+        <div class="section-card">
+          <h2>行前极简清单</h2>
+          <p class="section-desc">单手勾选，进度自动保存在本地浏览器。出发前过一遍，路上零踩坑。</p>
+          <ul class="prep-list" id="prep-list"></ul>
+        </div>
+
+        <div class="section-card">
+          <h2>休馆日与交通速查</h2>
+          <p class="section-desc">名古屋核心工业场馆与名店休馆日错开分布，出发前务必核对星期几。</p>
+          <div class="stop-facts" style="border-top:none; padding-top:0; margin-top:0;">
+            <div class="fact-row">
+              <span class="fact-label">周一休</span>
+              <span class="fact-value">丰田产业技术纪念馆、诺里塔克工艺中心、名古屋市科学馆</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">周二休</span>
+              <span class="fact-value">磁浮铁道馆（SCMAGLEV）、蓬莱轩神宫店（另含第 2/4 周三休）</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">市内通票</span>
+              <span class="fact-value"><strong>只买周六（12/19）一张「ドニチエコきっぷ」¥620/人（两人 ¥1,240）</strong>：地铁 + 市巴士 + メーグル观光巴士全包（串联丰田馆→诺里塔克→荣），坐 3 趟即回本且享部分景点门票折扣。周五/周一刷 Suica、周日跟团大巴，均不用买券。</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">买法用法</span>
+              <span class="fact-value">无需网购，周六早名站地铁<strong>黄色售票机</strong>现买（英文 → One-Day Pass → Donichi Eco，现金为主，部分支持 manaca；站长室/巴士司机也可买）。纸票当日有效：进地铁插卡出站取回，坐巴士下车向司机亮票面日期。</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">机场往返</span>
+              <span class="fact-value">名铁「μ-SKY」28 分钟直达（Suica + ¥450 指定席券，站内机器买）；想省钱坐<strong>普通特急</strong>（非特别车厢），只刷 Suica 即可。</span>
+            </div>
           </div>
-          <div class="fact-row">
-            <span class="fact-label">周二休</span>
-            <span class="fact-value">磁浮铁道馆（SCMAGLEV）、蓬莱轩神宫店（另含第 2/4 周三休）</span>
+        </div>
+      </div>
+
+      <!-- Panel B: Nagoya Souvenirs (13 items) -->
+      <div id="prep-panel-souvenirs" hidden>
+        <div class="closure-strip" role="note" style="margin-bottom: 14px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <div><strong>采购与入境提醒：</strong>Day 4 中午 12:00 在名站（高岛屋 B1 / Gift Kiosk）及中部机场 4F 可一站买齐。<strong>买食品务必核对配料表是否含肉类（如手羽先味零食）</strong>，回国入境有限制；伊势赤福饼保质期仅 2–3 天，务必临走再买。</div>
+        </div>
+        <div class="section-card">
+          <h2>名古屋伴手礼 13 选（可勾选）</h2>
+          <p class="section-desc">前 3 名为高人气必买榜，其余 10 样按口碑与名古屋限定整理。买完一项直接单手打勾。</p>
+          <ul class="prep-list" id="souvenir-list"></ul>
+        </div>
+      </div>
+
+      <!-- Panel C: Car Fragrance Gift Guide -->
+      <div id="prep-panel-gifts" hidden>
+        <div class="section-card">
+          <h2>顺路采购地图（免专程跑港区）</h2>
+          <p class="section-desc">优先在你现有行程商圈里买，省下往返港区 1 小时车程：</p>
+          <div class="stop-facts" style="border-top:none; padding-top:0; margin-top:0;">
+            <div class="fact-row">
+              <span class="fact-label">D1 名站</span>
+              <span class="fact-value"><strong>JR 高岛屋 5–10F HANDS</strong>（John's Blend / 生活の木桧木扩香 / 汽车杂货）&amp; <strong>Gate Tower Mall 6F / 高岛屋 3F SHIRO</strong>（免税）</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">D2 荣商圈</span>
+              <span class="fact-value"><strong>唐吉诃德荣本店（荣站 1 号口，24h 免税）</strong>扫 Air Spencer / Blang / John's Blend；<strong>LACHIC / PARCO / 诺里塔克茑屋</strong>找 APFR / retaW 香氛吊片</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">最全备选</span>
+              <span class="fact-value"><strong>Super Autobacs Nagoya Bay</strong>（港区）：若一定要找齐 A111 金木犀或喷雾主机等全系列色号再去，否则顺路商圈即可搞定</span>
+            </div>
           </div>
-          <div class="fact-row">
-            <span class="fact-label">市内通票</span>
-            <span class="fact-value"><strong>只买周六（12/19）一张「ドニチエコきっぷ」¥620/人（两人 ¥1,240）</strong>：地铁 + 市巴士 + メーグル观光巴士全包（串联丰田馆→诺里塔克→荣），坐 3 趟即回本且享部分景点门票折扣。周五/周一刷 Suica、周日跟团大巴，均不用买券。</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-label">买法用法</span>
-            <span class="fact-value">无需网购，周六早名站地铁<strong>黄色售票机</strong>现买（英文 → One-Day Pass → Donichi Eco，现金为主，部分支持 manaca；站长室/巴士司机也可买）。纸票当日有效：进地铁插卡出站取回，坐巴士下车向司机亮票面日期。</span>
-          </div>
-          <div class="fact-row">
-            <span class="fact-label">机场往返</span>
-            <span class="fact-value">名铁「μ-SKY」28 分钟直达（Suica + ¥450 指定席券，站内机器买）；想省钱坐<strong>普通特急</strong>（非特别车厢），只刷 Suica 即可。</span>
-          </div>
+        </div>
+
+        <div class="section-card">
+          <h2>车载香薰送礼清单（可勾选）</h2>
+          <p class="section-desc">前 5 款为经典日系汽车香薰（附 Autobacs 参考价），后 3 款为顺路可买的送朋友进阶质感香氛。推荐组合：<strong>John's Blend 挂片 + Air Spencer 罐装</strong>（轻便有日本味），或 <strong>SHIRO / APFR</strong>（高级不撞款）。</p>
+          <ul class="prep-list" id="gift-list"></ul>
         </div>
       </div>
     </section>
@@ -268,7 +323,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=2026.4"></script>
-  <script src="app.js?v=2026.4"></script>
+  <script src="data.js?v=2026.5"></script>
+  <script src="app.js?v=2026.5"></script>
 </body>
 </html>
