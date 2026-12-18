@@ -5,9 +5,9 @@
 window.NAGOYA_GUIDE_DATA = {
   meta: {
     title: "名古屋旅行路书",
-    subtitle: "12/18–12/21（HO1389）· 工业遗产 · 精品咖啡 · 白川乡一日团",
-    version: "2026.6",
-    closureSummary: "周五（12/18）HO1389 19:40 抵名直奔晚餐｜周六（12/19）¥620 通票玩市区｜周日（12/20）白川乡一日团（已订）｜周一（12/21）Morning+伴手礼返程。"
+    subtitle: "12/18–12/21（HO1389 / HO1390）· 工业遗产 · 精品咖啡 · 白川乡一日团",
+    version: "2026.7",
+    closureSummary: "周五（12/18）HO1389 19:40 抵名｜周六（12/19）¥620 通票玩市区｜周日（12/20）白川乡一日团（已订）｜周一（12/21）整天宽裕逛吃，HO1390 20:55 返程。"
   },
 
   categories: [
@@ -288,58 +288,58 @@ window.NAGOYA_GUIDE_DATA = {
     {
       id: "day4",
       shortLabel: "D4",
-      code: "ROUTE 04 · MON 12/21 MORNING & BOEING 787",
-      title: "Day 4（周一 12/21）｜Morning 早餐、四间道、名站补逛与波音 787",
-      summary: "工作日周一避开周末人潮：用名古屋灵魂 Morning 早餐唤醒最后一天，漫步四间道或本丸御殿，中午在名站高岛屋/Gate Tower 补逛伴手礼与香薰，最后在中部机场波音 787 机翼下返程。",
-      transitHint: "国际中心 → 四间道/名站购物 → 名铁 μ-SKY 28min 直达机场",
+      code: "ROUTE 04 · MON 12/21 HO1390 (20:55)",
+      title: "Day 4（周一 12/21）｜Morning、四间道与本丸御殿、名站扫货 & HO1390 返程",
+      summary: "返程 HO1390 晚 20:55 才起飞，周一白天超级宽裕！睡到自然醒吃 Morning 早餐，从容连逛四间道 + 名古屋城本丸御殿，午后在名站补齐伴手礼与车载香薰，15:45 出发去机场刚好卡在 17:00 闭馆前看完波音 787 再吃晚饭登机。",
+      transitHint: "15:45 名站乘 μ-SKY 赴机场 → 16:20 看 787 → 20:55 HO1390 起飞",
       stops: [
         {
           id: "d4-morning",
-          time: "08:00",
+          time: "08:30",
           name: "名古屋 Morning 早餐：Coffee House Kako（花车本店）",
           jpName: "コーヒーハウス かこ 花車本店",
           category: "coffee",
           hours: "07:00–16:30（Morning 至 11:00）",
           closed: "不定休（周一通常营业）",
-          transit: "地铁樱通线「国际中心站」3号口步行 3 分钟；名站步行约 10 分钟",
-          tip: "周一工作日早 8 点排队比周末少一半！必点自家烘焙手冲 + 招牌「香缇红豆果酱吐司」，体验名古屋独有的 Morning 文化。吃完正好步行 5 分钟进四间道。",
+          transit: "退房后把行李寄存酒店，步行约 10 分钟或樱通线「国际中心站」3号口步行 3 分钟",
+          tip: "返程是晚班机完全不用赶早！周一工作日 8:30 排队比周末少一半，点杯自家烘焙手冲 + 招牌「香缇红豆果酱吐司」，吃完步行 5 分钟进四间道。",
           backupCoffee: "若临时休店或排队过长，直接步行 6 分钟去「Konparu（コンパル）」或「BUCYO COFFEE（07:15 开门，无定休）」。",
           mapQuery: "Coffee House Kako Hanaguruma Nagoya"
         },
         {
           id: "d4-shikemichi",
-          time: "09:30",
-          name: "四间道 & 圆顿寺老街 / 名古屋城本丸御殿",
+          time: "10:00",
+          name: "四间道 & 圆顿寺老街 → 名古屋城「本丸御殿」",
           jpName: "四間道・円頓寺商店街 / 名古屋城 本丸御殿",
           category: "landmark",
           hours: "四间道全天｜名古屋城 09:00–16:30（本丸最晚 16:00）",
-          closed: "名古屋城周一正常开放（仅年末年初休；天守阁封闭，本丸御殿开放）",
-          transit: "从 Kako 步行 5 分钟即达四间道；如需去名古屋城可继续向北步行 15 分钟或乘地铁至「名古屋城站」",
-          tip: "弹性收尾模块：午后航班就只逛四间道（江户防火土藏白墙与砖瓦仓库，周一几乎没人、出片率极高）；若返程是晚班机（如 HO1390），时间很宽裕可加逛名古屋城「本丸御殿」。",
-          mapQuery: "Shikemichi Preservation District Nagoya"
+          closed: "名古屋城周一正常开放（天守阁封闭，本丸御殿正常开放）",
+          transit: "从 Kako 步行 5 分钟逛四间道，再向北步行 15 分钟（或地铁 1 站）直达名古屋城",
+          tip: "晚班机红利：不用二选一，两个都能从容逛完！先拍周一几乎没人的四间道江户白墙土藏，再进名古屋城「本丸御殿」看桧木榫卯与金箔障壁画（约 1.5 小时）。",
+          mapQuery: "Honmaru Palace Nagoya Castle"
         },
         {
           id: "d4-souvenir",
-          time: "11:30",
-          name: "名站集中采购：高岛屋 B1 伴手礼 / HANDS / SHIRO / Bic Camera",
+          time: "13:00",
+          name: "名站午餐 & 集中扫货：高岛屋 B1 伴手礼 / HANDS / SHIRO / Bic Camera",
           jpName: "ジェイアール名古屋タカシマヤ / ハンズ / SHIRO / グランドキヨスク",
           category: "food",
-          hours: "Gift Kiosk 07:00–21:00｜高岛屋 & HANDS & SHIRO 10:00–20:00",
+          hours: "高岛屋 & HANDS & SHIRO 10:00–20:00｜Gift Kiosk 07:00–21:00",
           closed: "无定休",
-          transit: "回酒店取行李或先寄存，在 JR 名古屋站直通商场一站买齐",
-          tip: "把周五晚赶不上的名站购物集中放这里：高岛屋 B1 买老铺和果子/坂角/桂新堂/赤福饼（保质期 2–3 天务必今天买）；高岛屋 5–10F HANDS & Gate Tower 6F SHIRO 补买车载香薰；Gift Kiosk 买小仓吐司饼/限定零食。详细清单见底部「清单 → 伴手礼 / 车载香薰」。",
+          transit: "回名站吃午饭并一站买齐（留足 2.5 小时，15:30 回酒店取行李）",
+          tip: "把周五晚赶不上的名站购物全部补齐：高岛屋 B1 买老铺和果子/坂角/桂新堂/伊势赤福饼（保质期 2–3 天今天买最新鲜）；高岛屋 5–10F HANDS & Gate Tower 6F SHIRO 补买车载香薰；Gift Kiosk 买限定零食。逐项对照底部「清单 → 伴手礼 / 车载香薰」打勾！",
           mapQuery: "JR Nagoya Takashimaya"
         },
         {
           id: "d4-flight",
-          time: "14:00",
-          name: "中部国际机场 FLIGHT OF DREAMS（波音 787）& 机场 4F 虾仙贝之里",
-          jpName: "フライト・オブ・ドリームズ / えびせんべいの里（中部国際空港）",
+          time: "15:45",
+          name: "赴中部机场：波音 787 展馆（17:00 闭馆）→ 4F 虾仙贝之里 & HO1390 返程",
+          jpName: "フライト・オブ・ドリームズ / えびせんべいの里 / 吉祥航空 HO1390",
           category: "industrial",
-          hours: "FLIGHT OF DREAMS 10:00–17:00（免费）｜虾仙贝之里 4F 约 08:00–21:00",
+          hours: "FLIGHT OF DREAMS 10:00–17:00｜虾仙贝之里 4F 约 08:00–21:00｜HO1390 20:55 起飞（20:10 截载）",
           closed: "无休（周一正常开放）",
-          transit: "名铁名古屋站乘「μ-SKY」28 分钟直达机场（Suica + ¥450 指定席券），省钱可坐普通特急（只刷 Suica）；按返程起飞时间提前 3–3.5 小时到机场",
-          tip: "先去 4F「虾仙贝之里」大店试吃扫货，再去免费开放的 FLIGHT OF DREAMS 近距离仰视波音 787 ZA001 初号机。记得预留至少 90 分钟给值机安检（若为晚班机，17:00 前先逛波音 787 展馆）。",
+          transit: "最晚 15:45 从名铁名古屋站乘「μ-SKY」（28 min，Suica + ¥450；或普通特急只刷 Suica），约 16:15 抵机场",
+          tip: "关键卡点：FLIGHT OF DREAMS 17:00 闭馆！16:15 落地机场后先直奔免费看波音 787 初号机（刚好呼应 HO1390 常执飞的 787-9）→ 17:00 去 4F「虾仙贝之里」试吃扫货 + 吃机场晚餐 → 18:45–19:00 办 HO1390 值机托运安检 → 20:55 NGO T1 起飞，22:50 抵上海浦东 T2。",
           mapQuery: "FLIGHT OF DREAMS Chubu Centrair International Airport"
         }
       ],
@@ -369,8 +369,8 @@ window.NAGOYA_GUIDE_DATA = {
   prepChecklist: [
     {
       id: "prep-flight",
-      text: "去程航班 HO1389（12/18 周五）：上海浦东 T2 16:30 → 名古屋 T1 19:40",
-      note: "值机 15:40 截载，建议 14:30 前到浦东 T2。落地中部机场 T1 约 19:14–19:40，过关进名站约 20:50，直接吃深夜名物不用赶商场。"
+      text: "往返航班：去程 HO1389（12/18 16:30→19:40）｜返程 HO1390（12/21 20:55→22:50）",
+      note: "均为上海浦东 T2 ↔ 名古屋中部机场 T1。去程 15:40 截载；返程 20:10 截载，周一 15:45 从名站出发去机场可顺路赶在 17:00 闭馆前看完波音 787。"
     },
     {
       id: "prep-shirakawago",
