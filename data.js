@@ -4,10 +4,10 @@
 
 window.NAGOYA_GUIDE_DATA = {
   meta: {
-    title: "名古屋独行路书",
-    subtitle: "工业遗产 · 精品咖啡 · 荣商圈 · 白川乡一日团（周五–周一 4D3N）",
-    version: "2026.5",
-    closureSummary: "周五 16:00+ 抵达｜周六（12/19）买 ¥620/人 ドニチエコきっぷ 玩市区｜周日白川乡一日团｜周一 Morning 早餐+返程（全程零踩休馆雷区）。"
+    title: "名古屋旅行路书",
+    subtitle: "12/18–12/21（HO1389）· 工业遗产 · 精品咖啡 · 白川乡一日团",
+    version: "2026.6",
+    closureSummary: "周五（12/18）HO1389 19:40 抵名直奔晚餐｜周六（12/19）¥620 通票玩市区｜周日（12/20）白川乡一日团（已订）｜周一（12/21）Morning+伴手礼返程。"
   },
 
   categories: [
@@ -22,79 +22,78 @@ window.NAGOYA_GUIDE_DATA = {
     {
       id: "day1",
       shortLabel: "D1",
-      code: "ROUTE 01 · FRI EVENING ARRIVAL",
-      title: "Day 1（周五）｜16:00+ 抵达：名站落脚、商圈与高空夜景",
-      summary: "周五下午四点多抵达不赶白天的展馆，轻松进城放行李，一口气逛完名站室内商圈、吃首顿名古屋名物并登顶看城景。",
-      transitHint: "名铁 μ-SKY（或普通特急刷 Suica）进城 + 名站步行圈",
+      code: "ROUTE 01 · FRI 12/18 HO1389 ARRIVAL",
+      title: "Day 1（周五 12/18）｜HO1389 晚间抵名：进城入住与深夜首餐",
+      summary: "吉祥航空 HO1389（上海浦东 T2 16:30 → 中部机场 T1 19:40）晚间落地，过关进城办完入住约 20:45–21:15，名站商场大多已打烊，今晚专注轻松吃顿名古屋名物并早点休息（高岛屋/SHIRO/HANDS 挪至周六荣商圈或周一补买）。",
+      transitHint: "HO1389 19:40 落地 T1 → 名铁 μ-SKY 28min 进名站",
       stops: [
         {
           id: "d1-arrival",
-          time: "16:30",
-          name: "中部机场进城 & 酒店 Check-in",
-          jpName: "名鉄ミュースカイ → 名古屋駅",
+          time: "19:40",
+          name: "HO1389 落地中部国际机场 T1 & 名铁进城",
+          jpName: "吉祥航空 HO1389 → 名鉄ミュースカイ → 名古屋駅",
           category: "landmark",
-          hours: "μ-SKY 全天约每 30 分钟一班",
+          hours: "PVG T2 16:30 起飞（15:40 截载）→ 预计 19:14–19:40 抵 NGO T1",
           closed: "无休",
-          transit: "中部国际机场站乘名铁「μ-SKY」28 分钟直达名铁名古屋站（Suica + ¥450 指定席券）；省钱可乘普通特急（只刷 Suica）",
-          tip: "机场站机器买 ¥450 指定席券 + 刷 Suica 坐 μ-SKY 最快；想省钱直接坐普通特急（非特别车厢）只刷 Suica 就行。周五不需要买一日券。",
-          backupCoffee: "若刚落地想提神，名站樱通口步行 6 分钟的 GLITCH COFFEE 开到 18:00，或直奔 THE CUPS MEIEKI（至 19:00）。",
+          transit: "过关取行李后乘名铁「μ-SKY」28 分钟直达名铁名古屋站（Suica + ¥450 指定席券）；省钱可乘普通特急（只刷 Suica）",
+          tip: "周五无需买市内一日券。机场站自动售票机买 ¥450 指定席券 + 刷 Suica 坐 μ-SKY 最快进城，争取 20:45 前到名站。",
+          mapQuery: "Chubu Centrair International Airport Terminal 1"
+        },
+        {
+          id: "d1-checkin",
+          time: "20:50",
+          name: "名站酒店 Check-in & 轻装出门觅食",
+          jpName: "名古屋駅周辺 ホテルチェックイン",
+          category: "landmark",
+          hours: "高岛屋 / Gate Tower / Bic Camera 20:00–21:00 打烊",
+          closed: "无休",
+          transit: "名铁名古屋站步行至酒店办理入住",
+          tip: "因落地较晚，今晚高岛屋（20:00 关）、Gate Tower Mall / Bic Camera（21:00 关）均已来不及逛，直接放下行李轻装出门吃晚饭即可；SHIRO/HANDS 留到周一 10:00 开门后再逛。",
           mapQuery: "Nagoya Station"
         },
         {
-          id: "d1-meieki",
-          time: "17:45",
-          name: "名站商圈动线：JR Gate Tower / 高岛屋 / Bic Camera",
-          jpName: "JRゲートタワー / ジェイアール名古屋タカシマヤ / ビックカメラ",
-          category: "landmark",
-          hours: "商场 10:00–21:00｜餐厅层至 23:00",
-          closed: "不定休",
-          transit: "JR / 名铁 / 地铁「名古屋站」直通，全室内连廊防雨",
-          tip: "把不需要早起打卡的购物放在抵达当晚最省白天时间：JR Gate Tower（Loft / Hands / 选物店）→ 穿过中央大道至太阁通口 Bic Camera 西店（相机/电器/药妆一站退税，记得带护照原件）。",
-          mapQuery: "JR Gate Tower Nagoya"
-        },
-        {
           id: "d1-dinner",
-          time: "19:30",
-          name: "名站独行晚餐：矢场味噌猪排 / 味仙台湾拉面",
-          jpName: "矢場とん 名駅エスカ店 / 味仙 JR名古屋駅店",
+          time: "21:10",
+          name: "名站深夜首餐：味仙台湾拉面 / 世界的山将 / 矢场顿",
+          jpName: "味仙 JR名古屋駅店 / 世界の山ちゃん / 矢場とん エスカ店",
           category: "food",
-          hours: "11:00–22:00（L.O. 21:30）",
+          hours: "矢场顿至 22:00（L.O. 21:30）｜味仙至 22:30｜世界的山将至 23:15–24:00",
           closed: "无定休",
-          transit: "名站太阁通口地下街 ESCA 或 JR 站内「驿面通」步行 3 分钟",
-          tip: "独行优先选吧台位翻台极快。矢场顿推荐「铁板味噌里脊（鉄板とんかつ）」；嗜辣直接冲味仙「台湾拉面（普通辣已够劲，怕辣点美式アメリカン）」。",
-          mapQuery: "Yabaton Esca Nagoya Station"
+          transit: "名站 JR 站内「驿面通」或太阁通口地下街 ESCA 步行 3–5 分钟",
+          tip: "按到店时间灵活选：21:15 前赶得上就冲矢场顿铁板味噌猪排；21:15–22:00 推荐 JR 站内「味仙台湾拉面（怕辣点美式アメリカン）」；再晚直接吃营业至深夜的「世界的山将（胡椒手羽先）」配生啤。",
+          mapQuery: "Misen JR Nagoya Station"
         },
         {
           id: "d1-midland",
-          time: "20:45",
-          name: "Midland Square 44–46F 露天夜景（Sky Promenade）",
-          jpName: "ミッドランドスクエア スカイプロムナード",
+          time: "22:00",
+          name: "可选：Midland Square 夜景（赶得上 21:30 前）或便利店早睡",
+          jpName: "ミッドランドスクエア スカイプロムナード / コンビニ",
           category: "landmark",
-          hours: "11:00–22:00（最晚入场 21:30）",
-          closed: "无定休（恶劣天气可能临时关闭）",
-          transit: "名站樱通口出站过马路即达（步行 3 分钟）",
-          tip: "东海地区最高露天回廊观景台（220 米），无玻璃反光拍夜景极爽。第一晚吃完饭顺路登顶吹风看名古屋全城灯光，早点回酒店养精蓄锐。",
+          hours: "Sky Promenade 最晚入场 21:30（22:00 关）｜便利店 24h",
+          closed: "无定休",
+          transit: "名站樱通口步行 3 分钟",
+          tip: "若过关超快在 21:15 前安顿好可先冲 44–46F 露天夜景再吃夜宵；若来不及完全不用强求（明晚有绿洲 21 夜景），顺路在 7-11/Lawson 买点饮用水和明早小食，早点休息备战周六。",
           mapQuery: "Sky Promenade Midland Square Nagoya"
         }
       ],
       backupCoffees: [
         {
-          name: "THE CUPS MEIEKI",
-          area: "名站南 · 步行 6 分钟",
-          hours: "10:00–19:00",
-          note: "营业到 19:00，抵达傍晚还来得及喝上一杯名古屋本土精品拿铁。"
+          name: "星巴克（JR Gate Tower / 名站周边）",
+          area: "名站直通商场内",
+          hours: "营业至 22:00",
+          note: "晚间抵名后若仍想喝一杯热饮时的稳妥去处（GLITCH / THE CUPS 18:00–19:00 已打烊）。"
         },
         {
-          name: "GLITCH COFFEE NAGOYA",
+          name: "名站 7-11 / Lawson 现磨咖啡",
+          area: "名站周边随处可见",
+          hours: "24 小时",
+          note: "深夜进城最方便的补给，顺手买好次日早上的瓶装水。"
+        },
+        {
+          name: "GLITCH COFFEE NAGOYA（次日早 08:00 开）",
           area: "名站樱通口 · 9h 1F",
           hours: "08:00–18:00",
-          note: "若 17:15 前能放完行李，可抢在打烊前喝一杯神级浅烘手冲。"
-        },
-        {
-          name: "猿田彦珈琲 / 星巴克 Reserve（名站周边）",
-          area: "名站直通商场内",
-          hours: "至 21:00–22:00",
-          note: "夜间逛街想补咖啡因时的稳妥选择。"
+          note: "今晚已打烊，若周六起得早，可在去丰田馆（09:30 开）前先去喝一杯浅烘手冲！"
         }
       ]
     },
@@ -207,20 +206,20 @@ window.NAGOYA_GUIDE_DATA = {
     {
       id: "day3",
       shortLabel: "D3",
-      code: "ROUTE 03 · SUN SHIRAKAWA-GO TOUR",
-      title: "Day 3（周日）｜白川乡合掌村 & 飞驒高山 一日团",
-      summary: "全程跟团省心线：早起在名站太阁通口上车，一天串联飞驒高山三町古街与世界遗产白川乡合掌村，大巴上安心补觉，傍晚返回名站轻松吃晚饭。",
-      transitHint: "名站太阁通口往返旅游大巴（单程约 2.5–3h）",
+      code: "ROUTE 03 · SUN 12/20 SHIRAKAWA-GO (BOOKED)",
+      title: "Day 3（周日 12/20）｜白川乡合掌村 & 飞驒高山 一日团（已订）",
+      summary: "已预订省心跟团线：早起在名站集合上车，一天串联飞驒高山三町古街与世界遗产白川乡合掌村，大巴上安心补觉，傍晚返回名站轻松吃晚饭。",
+      transitHint: "名站往返旅游大巴（已订团，以确认单集合点为准）",
       stops: [
         {
           id: "d3-bus-depart",
           time: "08:00",
-          name: "名站太阁通口集合 & 一日团大巴出发",
-          jpName: "名古屋駅 太閤通口（集合場所）",
+          name: "名站集合 & 白川乡一日团大巴出发（已预订）",
+          jpName: "名古屋駅 集合場所（確認書参照）",
           category: "landmark",
-          hours: "通常 07:45–08:30 集合发车（以所订确认单为准）",
-          closed: "全年发团（周日团位紧张，务必提前预订）",
-          transit: "从名站周边酒店步行 3–8 分钟直达太阁通口（西口）集合点",
+          hours: "通常 07:45–08:30 集合发车（严格以确认单时间为准）",
+          closed: "✅ 已预订（出发前核对集合点与导游举牌）",
+          transit: "从名站周边酒店步行直达确认单指定集合点（多为太阁通口/西口）",
           tip: "提前 15 分钟到达核对导游举牌，顺路在便利店买好早餐、热饮与小零食。去程车程约 2.5 小时，带好耳机/颈枕在大巴上补觉。",
           backupCoffee: "出发前在名站中央大厅星巴克或 7-11 / Lawson 买带盖热咖啡上车最稳妥。",
           mapQuery: "Nagoya Station Taiko-dori Exit"
@@ -289,10 +288,10 @@ window.NAGOYA_GUIDE_DATA = {
     {
       id: "day4",
       shortLabel: "D4",
-      code: "ROUTE 04 · MON MORNING & BOEING 787",
-      title: "Day 4（周一）｜Morning 早餐、近代老街与波音 787 收尾",
-      summary: "工作日周一避开周末人潮：用名古屋灵魂 Morning 早餐唤醒最后一天，按返程航班弹性漫步四间道或本丸御殿，最后在中部机场波音 787 机翼下完成工业闭环。",
-      transitHint: "国际中心 → 四间道/名古屋城 → 名铁 μ-SKY 28min 直达机场",
+      code: "ROUTE 04 · MON 12/21 MORNING & BOEING 787",
+      title: "Day 4（周一 12/21）｜Morning 早餐、四间道、名站补逛与波音 787",
+      summary: "工作日周一避开周末人潮：用名古屋灵魂 Morning 早餐唤醒最后一天，漫步四间道或本丸御殿，中午在名站高岛屋/Gate Tower 补逛伴手礼与香薰，最后在中部机场波音 787 机翼下返程。",
+      transitHint: "国际中心 → 四间道/名站购物 → 名铁 μ-SKY 28min 直达机场",
       stops: [
         {
           id: "d4-morning",
@@ -316,31 +315,31 @@ window.NAGOYA_GUIDE_DATA = {
           hours: "四间道全天｜名古屋城 09:00–16:30（本丸最晚 16:00）",
           closed: "名古屋城周一正常开放（仅年末年初休；天守阁封闭，本丸御殿开放）",
           transit: "从 Kako 步行 5 分钟即达四间道；如需去名古屋城可继续向北步行 15 分钟或乘地铁至「名古屋城站」",
-          tip: "弹性收尾模块：午后航班就只逛四间道（江户防火土藏白墙与砖瓦仓库，周一几乎没人、出片率极高）；傍晚航班则加逛名古屋城「本丸御殿」，传统桧木榫卯复原工艺极其惊艳。",
+          tip: "弹性收尾模块：午后航班就只逛四间道（江户防火土藏白墙与砖瓦仓库，周一几乎没人、出片率极高）；若返程是晚班机（如 HO1390），时间很宽裕可加逛名古屋城「本丸御殿」。",
           mapQuery: "Shikemichi Preservation District Nagoya"
         },
         {
           id: "d4-souvenir",
-          time: "12:00",
-          name: "名站伴手礼集中采购（高岛屋 B1 / Gift Kiosk）",
-          jpName: "名古屋駅 お土産（タカシマヤ / グランドキヨスク）",
+          time: "11:30",
+          name: "名站集中采购：高岛屋 B1 伴手礼 / HANDS / SHIRO / Bic Camera",
+          jpName: "ジェイアール名古屋タカシマヤ / ハンズ / SHIRO / グランドキヨスク",
           category: "food",
-          hours: "Gift Kiosk 07:00–21:00｜高岛屋 10:00–20:00",
+          hours: "Gift Kiosk 07:00–21:00｜高岛屋 & HANDS & SHIRO 10:00–20:00",
           closed: "无定休",
-          transit: "回酒店取行李，在 JR 名古屋站中央大厅 / 高岛屋 B1 一站买齐",
-          tip: "对照底部「清单 → 伴手礼 (13)」逐项勾选采购！高岛屋 B1 买老铺和果子/坂角/桂新堂/赤福饼（保质期 2–3 天务必今天买），Gift Kiosk 买小仓吐司饼/限定零食，中部机场 4F 补「虾仙贝之里」。注意核对食品肉类成分以免入境受限。",
+          transit: "回酒店取行李或先寄存，在 JR 名古屋站直通商场一站买齐",
+          tip: "把周五晚赶不上的名站购物集中放这里：高岛屋 B1 买老铺和果子/坂角/桂新堂/赤福饼（保质期 2–3 天务必今天买）；高岛屋 5–10F HANDS & Gate Tower 6F SHIRO 补买车载香薰；Gift Kiosk 买小仓吐司饼/限定零食。详细清单见底部「清单 → 伴手礼 / 车载香薰」。",
           mapQuery: "JR Nagoya Takashimaya"
         },
         {
           id: "d4-flight",
           time: "14:00",
-          name: "中部国际机场 FLIGHT OF DREAMS（波音 787 初号机）",
-          jpName: "フライト・オブ・ドリームズ（中部国際空港）",
+          name: "中部国际机场 FLIGHT OF DREAMS（波音 787）& 机场 4F 虾仙贝之里",
+          jpName: "フライト・オブ・ドリームズ / えびせんべいの里（中部国際空港）",
           category: "industrial",
-          hours: "10:00–17:00（Flight Park 免费入场）",
+          hours: "FLIGHT OF DREAMS 10:00–17:00（免费）｜虾仙贝之里 4F 约 08:00–21:00",
           closed: "无休（周一正常开放）",
-          transit: "名铁名古屋站乘「μ-SKY」28 分钟直达机场（Suica + ¥450 指定席券），省钱可坐普通特急（只刷 Suica）；出站连廊步行 5 分钟至展示栋",
-          tip: "名古屋工业之行的终极彩蛋！免费近距离仰视波音 787 ZA001 初号机实机、起落架与引擎细节，楼上西雅图主题露台可边俯瞰机身边喝返程前最后一杯咖啡。周一无需买一日券，记得预留至少 90 分钟给值机安检。",
+          transit: "名铁名古屋站乘「μ-SKY」28 分钟直达机场（Suica + ¥450 指定席券），省钱可坐普通特急（只刷 Suica）；按返程起飞时间提前 3–3.5 小时到机场",
+          tip: "先去 4F「虾仙贝之里」大店试吃扫货，再去免费开放的 FLIGHT OF DREAMS 近距离仰视波音 787 ZA001 初号机。记得预留至少 90 分钟给值机安检（若为晚班机，17:00 前先逛波音 787 展馆）。",
           mapQuery: "FLIGHT OF DREAMS Chubu Centrair International Airport"
         }
       ],
@@ -369,14 +368,19 @@ window.NAGOYA_GUIDE_DATA = {
 
   prepChecklist: [
     {
-      id: "prep-donichi",
-      text: "周六（12/19）早上现买 1 张「ドニチエコきっぷ」（¥620/人，两人 ¥1,240）",
-      note: "不用提前网购！周六早在名站地铁黄色售票机选英文 → One-Day Pass → Donichi Eco（现金为主，站长室/巴士司机也可买）。地铁+市巴士+メーグル全包，纸票进地铁插卡取回、坐巴士下车向司机亮日期；周五/周一只刷 Suica，不用买券。"
+      id: "prep-flight",
+      text: "去程航班 HO1389（12/18 周五）：上海浦东 T2 16:30 → 名古屋 T1 19:40",
+      note: "值机 15:40 截载，建议 14:30 前到浦东 T2。落地中部机场 T1 约 19:14–19:40，过关进名站约 20:50，直接吃深夜名物不用赶商场。"
     },
     {
       id: "prep-shirakawago",
-      text: "提前预订周日「白川乡 + 飞驒高山」一日团",
-      note: "周末团位抢手，优选「名古屋站太阁通口」集合的线路；全天坐大巴用不上地铁一日券，记得备防风保暖外套（山区低 5–8°C）。"
+      text: "✅ 周日（12/20）白川乡 + 飞驒高山一日团已预订",
+      note: "出发前核对电子确认单上的集合时间与名站举牌位置；全天坐大巴用不上地铁一日券，务必带防风保暖外套（山区比名古屋低 5–8°C）。"
+    },
+    {
+      id: "prep-donichi",
+      text: "周六（12/19）早上现买 1 张「ドニチエコきっぷ」（¥620/人，两人 ¥1,240）",
+      note: "不用提前网购！周六早在名站地铁黄色售票机选英文 → One-Day Pass → Donichi Eco（现金为主，站长室/巴士司机也可买）。地铁+市巴士+メーグル全包，纸票进地铁插卡取回、坐巴士下车向司机亮日期；周五/周一只刷 Suica，不用买券。"
     },
     {
       id: "prep-ic",
@@ -387,11 +391,6 @@ window.NAGOYA_GUIDE_DATA = {
       id: "prep-musky",
       text: "机场往返：名铁 μ-SKY（Suica + ¥450 指定席券）或普通特急",
       note: "μ-SKY 28 分钟直达，在机场/名铁站机器买 ¥450 指定席券；想省钱直接坐普通特急（非特别车厢），只刷 Suica 即可。"
-    },
-    {
-      id: "prep-closure",
-      text: "已对齐周五–周一开馆节奏（全程无休馆冲突）",
-      note: "周六逛丰田馆/诺里塔克/蓬莱轩松坂屋店，周日白川乡一日团，周一逛 Kako/四间道/名古屋城本丸御殿/波音 787 展馆。"
     },
     {
       id: "prep-cash",
