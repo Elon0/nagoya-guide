@@ -1,0 +1,11 @@
+{
+  "name": "名古屋独行路书｜Nagoya Solo Field Guide",
+  "short_name": "名古屋路书",
+  "description": "4天3晚名古屋独行交互式路书：工业遗产、精品咖啡、商圈动线与离线打卡",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
+  "lang": "zh-CN"
+}
