@@ -514,10 +514,22 @@ a {
   border-color: var(--moss);
 }
 
-.stop-card.is-done .check-btn {
+.stop-card.is-done .check-btn,
+.prep-item.is-done .check-btn {
   background: var(--moss);
   border-color: var(--moss);
   color: #fff;
+}
+
+.facts-flush {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.prep-badge {
+  margin-right: 6px;
+  vertical-align: 1px;
 }
 
 .check-btn svg {

@@ -6,7 +6,7 @@ window.NAGOYA_GUIDE_DATA = {
   meta: {
     title: "名古屋旅行路书",
     subtitle: "12/18–12/21（HO1389 / HO1390）· 工业遗产 · 精品咖啡 · 白川乡一日团",
-    version: "2026.7",
+    version: "2026.8",
     closureSummary: "周五（12/18）HO1389 19:40 抵名｜周六（12/19）¥620 通票玩市区｜周日（12/20）白川乡一日团（已订）｜周一（12/21）整天宽裕逛吃，HO1390 20:55 返程。"
   },
 
@@ -518,7 +518,7 @@ window.NAGOYA_GUIDE_DATA = {
       id: "gift-06",
       badge: "顺路进阶 · 免税",
       text: "SHIRO 车用/室内香氛（约 ¥2,500–4,500）",
-      note: "日本国民极简天然香氛，推荐 Savon（皂香）/ White Tea / White Lily，高级不刺鼻。买法：Day 1 名站 Gate Tower Mall 6F 或 高岛屋 3F（支持免税）。"
+      note: "日本国民极简天然香氛，推荐 Savon（皂香）/ White Tea / White Lily，高级不刺鼻。买法：Day 4（周一 10:00 后）名站 Gate Tower Mall 6F 或 高岛屋 3F（支持免税）。"
     },
     {
       id: "gift-07",
@@ -530,7 +530,7 @@ window.NAGOYA_GUIDE_DATA = {
       id: "gift-08",
       badge: "顺路进阶 · 日式木香",
       text: "生活の木 / 中川政七 桧木精油车载扩香（约 ¥1,800–3,000）",
-      note: "天然日本吉野桧木/雪松精油配木质出风口夹，自带日式森系高级感。买法：Day 1 名站高岛屋 5–10F HANDS（内设生活の木）或 Day 2 荣 LACHIC。"
+      note: "天然日本吉野桧木/雪松精油配木质出风口夹，自带日式森系高级感。买法：Day 4（周一 10:00 后）名站高岛屋 5–10F HANDS（内设生活の木）或 Day 2 荣 LACHIC。"
     }
   ],
 

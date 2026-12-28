@@ -6,10 +6,12 @@
   <title>名古屋独行路书｜工业遗产 · 精品咖啡 · 商圈动线</title>
   <meta name="description" content="极简移动端优先的名古屋 4 天 3 晚独行交互式路书：聚焦工业遗产、精品咖啡文化、商圈地标动线、休馆日预警与一键 Google Maps 导航。">
   <meta name="theme-color" content="#F6F3EC">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link id="google-fonts-css" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="styles.css?v=2026.8">
 </head>
 <body>
   <!-- Sticky Top Masthead -->
@@ -94,9 +96,9 @@
     <section id="prep-view" class="view-section" aria-label="行前清单、伴手礼与车载香薰采购">
       <!-- Sub-tab switcher inside Checklist view -->
       <div class="filter-bar" id="prep-subtabs" role="tablist" aria-label="清单分类切换" style="margin-bottom: 14px;">
-        <button type="button" class="filter-chip active" data-prep-tab="prep" role="tab" aria-selected="true">行前 &amp; 交通</button>
-        <button type="button" class="filter-chip" data-prep-tab="souvenirs" role="tab" aria-selected="false">伴手礼 <span class="chip-count">13</span></button>
-        <button type="button" class="filter-chip" data-prep-tab="gifts" role="tab" aria-selected="false">车载香薰 <span class="chip-count">8</span></button>
+        <button type="button" class="filter-chip active" data-prep-tab="prep" role="tab" aria-selected="true">行前 &amp; 交通 <span class="chip-count" id="prep-tab-count-prep">0</span></button>
+        <button type="button" class="filter-chip" data-prep-tab="souvenirs" role="tab" aria-selected="false">伴手礼 <span class="chip-count" id="prep-tab-count-souvenirs">13</span></button>
+        <button type="button" class="filter-chip" data-prep-tab="gifts" role="tab" aria-selected="false">车载香薰 <span class="chip-count" id="prep-tab-count-gifts">8</span></button>
       </div>
 
       <!-- Panel A: Pre-trip & Transit -->
@@ -110,7 +112,7 @@
         <div class="section-card">
           <h2>休馆日与交通速查</h2>
           <p class="section-desc">名古屋核心工业场馆与名店休馆日错开分布，出发前务必核对星期几。</p>
-          <div class="stop-facts" style="border-top:none; padding-top:0; margin-top:0;">
+          <div class="stop-facts facts-flush">
             <div class="fact-row">
               <span class="fact-label">周一休</span>
               <span class="fact-value">丰田产业技术纪念馆、诺里塔克工艺中心、名古屋市科学馆</span>
@@ -157,7 +159,7 @@
         <div class="section-card">
           <h2>顺路采购地图（免专程跑港区）</h2>
           <p class="section-desc">优先在你现有行程商圈里买，省下往返港区 1 小时车程：</p>
-          <div class="stop-facts" style="border-top:none; padding-top:0; margin-top:0;">
+          <div class="stop-facts facts-flush">
             <div class="fact-row">
               <span class="fact-label">D2 荣商圈</span>
               <span class="fact-value"><strong>唐吉诃德荣本店（荣站 1 号口，24h 免税）</strong>扫 Air Spencer / Blang / John's Blend；<strong>LACHIC / PARCO / 诺里塔克茑屋</strong>找 APFR / retaW 香氛吊片</span>
@@ -323,7 +325,7 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=2026.7"></script>
-  <script src="app.js?v=2026.7"></script>
+  <script src="data.js?v=2026.8"></script>
+  <script src="app.js?v=2026.8"></script>
 </body>
 </html>
